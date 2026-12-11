@@ -1,30 +1,28 @@
 class Solution {
 public:
     void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-        int sum = n+m;
-        
-        vector<int> first(nums1.begin(), nums1.begin() + m);
-        vector<int> second(nums2.begin(), nums2.begin() + n);
+        int i= m-1;
+        int j = n-1;
+        int k = m+n-1;
 
-        first.insert(first.end(),second.begin(),second.end());
-
-        int sz = first.size();
-
-        for (int i = 0; i < sz; i++) {
-            for (int j = i + 1; j < sz; j++) {
-                if (first[i] > first[j]) {
-                    swap(first[i], first[j]);
-                }
+        while(i>=0 && j>=0){
+            if(nums1[i] > nums2[j]){
+                nums1[k] = nums1[i];
+                i--;
             }
-        }
-        
-        for(int i = 0; i < sz; i++){
-            nums1[i] = first[i];
+            else{
+                nums1[k] = nums2[j];
+                j--;
+            }
+
+            k--;
         }
 
-
-
+        while(j>=0){
+            nums1[k] = nums2[j];
+            j--;
+            k--;
         }
-        
-    
+
+    }
 };
